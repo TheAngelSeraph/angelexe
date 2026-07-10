@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>angelexe — a home for original characters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Cormorant+Garamond:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="gate-page">
+  <div class="gate-card">
+    <div class="brand"><span class="mark"></span>angelexe</div>
+    <div class="gate-tagline">a house for the characters you create</div>
+
+    <div class="gate-section">
+      <h3>What this is</h3>
+      <p>
+        angelexe is a character-creation platform first and foremost — a place to build,
+        house, and share original characters, worlds, and stories. Underneath that, it's
+        a full toolkit: a digital art studio, a chatbot system so your characters can talk
+        back, an image generator for character art and scenes, and a public space to post
+        and share what you make with a community that actually looks at it.
+      </p>
+    </div>
+
+    <div class="gate-section">
+      <h3>Two sides, one house</h3>
+      <p>
+        <strong style="color:var(--text);">SFW side</strong> — a family-friendly space for
+        characters, worlds, and art with no restrictions on who can enjoy it.
+      </p>
+      <p>
+        <strong style="color:var(--text);">NSFW side</strong> — an 18+ space where creators
+        have room to make and share adult content involving their original characters,
+        without apology and without it being treated as something to hide.
+      </p>
+    </div>
+
+    <div class="gate-critical">
+      <h3>The one rule that isn't negotiable</h3>
+      <p>
+        Nothing on this platform, in any form — chat, art, image generation, story, or
+        comic — may sexualize a minor. This includes characters written or drawn to look
+        underage, "aged up" framing used to get around the rule, and real minors. There is
+        no exception, no fictional-character loophole, and no appeal. Accounts that violate
+        this are permanently removed and reported where required by law. This rule exists
+        to protect real children and to protect this community's ability to exist at all —
+        it isn't up for debate.
+      </p>
+    </div>
+
+    <div class="gate-section">
+      <h3>What you keep</h3>
+      <p>
+        Everything you create is yours. You choose who sees it and whether it's shared
+        publicly. If you want, you can release a character into the public domain for
+        anyone to use — and characters that do this may be selected as a
+        <strong style="color:var(--gold-soft);">featured character</strong> across the
+        platform, credited to you. Recognition for the work you put in is part of the
+        point here, not an afterthought.
+      </p>
+    </div>
+
+    <div class="gate-section">
+      <h3>Something not working, or missing?</h3>
+      <p>
+        There's a feedback space for bug reports and feature requests — this platform is
+        built based on what the people using it actually need.
+      </p>
+    </div>
+
+    <hr class="ornament" />
+
+    <div class="gate-checks">
+      <label>
+        <input type="checkbox" id="age" />
+        I am 18 years of age or older.
+      </label>
+      <label>
+        <input type="checkbox" id="rule" />
+        I understand and agree to the rule above with no exceptions.
+      </label>
+      <label>
+        <input type="checkbox" id="terms" />
+        I've read and agree to the full terms of service and community guidelines.
+      </label>
+    </div>
+
+    <div class="gate-actions">
+      <button class="btn btn-primary" id="enter-btn" disabled>Enter angelexe</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const boxes = ["age", "rule", "terms"].map((id) => document.getElementById(id));
+  const enterBtn = document.getElementById("enter-btn");
+
+  function updateState() {
+    enterBtn.disabled = !boxes.every((b) => b.checked);
+  }
+  boxes.forEach((b) => b.addEventListener("change", updateState));
+
+  enterBtn.addEventListener("click", () => {
+    if (enterBtn.disabled) return;
+    localStorage.setItem("angelexe_gate_accepted", "1");
+    location.href = "index.html";
+  });
+</script>
+</body>
+</html>

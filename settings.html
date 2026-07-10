@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>settings — angelexe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Cormorant+Garamond:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="top">
+  <div class="shell">
+    <a class="brand" href="index.html"><span class="dot"></span>angelexe</a>
+    <nav class="tabs">
+      <a href="index.html">Home</a>
+      <a href="search.html">Search</a>
+      <a href="chatrooms.html">Chatrooms</a>
+      <a href="imagegen.html">Image gen</a>
+      <a href="artstudio.html">Art studio</a>
+      <a href="create.html">Create</a>
+      <a href="feedback.html">Feedback</a>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="form-page">
+    <h1>AI backend</h1>
+    <p class="lede">Chats already work — every conversation runs on the shared backend built into this site. Nothing to set up.</p>
+
+    <div class="settings-box">
+      <h3>Built-in (default)</h3>
+      <p style="color: var(--text-dim); margin-top: 0;">
+        Runs on an open-source model hosted via Cloudflare Workers AI, called through this
+        site's own <code>/api/chat</code> function. No key, no signup — it's on for everyone automatically.
+      </p>
+    </div>
+
+    <div class="settings-box">
+      <h3>Use my own AI connection instead <span style="color: var(--text-faint); font-weight: 400; font-size: 0.8rem;">(advanced, optional)</span></h3>
+      <div class="field">
+        <label><input type="checkbox" id="useCustom" style="width:auto; margin-right:8px;" />Route my chats to a custom endpoint instead of the built-in one</label>
+      </div>
+      <div class="field">
+        <label for="endpoint">Chat completions URL</label>
+        <input type="url" id="endpoint" placeholder="http://localhost:11434/v1/chat/completions" />
+        <div class="hint">Any OpenAI-compatible endpoint — a local Ollama server, LM Studio, text-generation-webui, or a hosted API.</div>
+      </div>
+      <div class="field">
+        <label for="model">Model name</label>
+        <input type="text" id="model" placeholder="llama3" />
+      </div>
+      <div class="field">
+        <label for="apiKey">API key (only if your endpoint needs one)</label>
+        <input type="password" id="apiKey" placeholder="leave blank for local models" />
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="save-btn">Save</button>
+        <span id="saved-msg" style="color:var(--gold); font-family:var(--font-mono); font-size:0.85rem; align-self:center; display:none;">saved ✓</span>
+      </div>
+      <div class="hint" style="margin-top:14px;">
+        This override is saved only in your own browser and only affects your own chats — it never
+        touches anyone else's session.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/ai.js"></script>
+<script>
+  const s = getSettings();
+  document.getElementById("useCustom").checked = !!s.useCustom;
+  document.getElementById("endpoint").value = s.endpoint || "";
+  document.getElementById("model").value = s.model || "";
+  document.getElementById("apiKey").value = s.apiKey || "";
+
+  document.getElementById("save-btn").addEventListener("click", () => {
+    saveSettings({
+      useCustom: document.getElementById("useCustom").checked,
+      endpoint: document.getElementById("endpoint").value.trim(),
+      model: document.getElementById("model").value.trim(),
+      apiKey: document.getElementById("apiKey").value.trim(),
+    });
+    const msg = document.getElementById("saved-msg");
+    msg.style.display = "inline";
+    setTimeout(() => (msg.style.display = "none"), 2000);
+  });
+</script>
+</body>
+</html>
